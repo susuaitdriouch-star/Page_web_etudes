@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>B Siham Ait Driouch</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1526;
+      --panel:rgba(14,26,43,0.72);
+      --glass:rgba(255,255,255,0.06);
+      --stroke:rgba(255,255,255,0.08);
+      --text:#dbe4ff;
+      --muted:#9fb4d6;
+      --accent:#4fd1c5;
+      --accent-2:#8aa0ff;
+      --shadow:0 25px 70px rgba(0,0,0,0.35);
+      --radius:18px;
+      --header-h:78px;
+      --grad-1: linear-gradient(135deg,#7bdff2 0%,#8ba8ff 45%,#f2a3d0 100%);
+      --grad-2: linear-gradient(135deg,#6fe8d7 0%,#7bdff2 40%,#b39bff 75%,#f2a3d0 100%);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Inter",system-ui,sans-serif;
+      color:var(--text);
+      background: radial-gradient(120% 120% at 20% 20%, #12305c 0%, #0b1526 55%, #060b16 100%);
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+      position:relative;
+    }
+    /* points roses animés en fond */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(6px 6px at 10% 20%, rgba(242,163,208,0.32) 0%, transparent 60%),
+        radial-gradient(6px 6px at 30% 80%, rgba(242,163,208,0.28) 0%, transparent 60%),
+        radial-gradient(6px 6px at 60% 30%, rgba(242,163,208,0.25) 0%, transparent 60%),
+        radial-gradient(6px 6px at 85% 60%, rgba(242,163,208,0.3) 0%, transparent 60%);
+      animation:pinkFloat 12s ease-in-out infinite alternate;
+      z-index:0;
+      opacity:0.8;
+    }
+    @keyframes pinkFloat{
+      0%{transform:translate(0,0);}
+      50%{transform:translate(8px,-10px);}
+      100%{transform:translate(-6px,12px);}
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    header{
+      position:fixed;top:0;left:0;right:0;height:var(--header-h);
+      backdrop-filter:blur(14px);
+      background:rgba(5,10,20,0.85);
+      border-bottom:1px solid var(--stroke);
+      z-index:50;
+    }
+    header::after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:-6px;height:10px;
+      background:linear-gradient(90deg, rgba(123,223,242,0.25), rgba(242,163,208,0.25), rgba(139,168,255,0.25));
+      filter:blur(10px);
+      opacity:0.9;
+      pointer-events:none;
+    }
+    .navbar{
+      max-width:1200px;margin:0 auto;height:100%;
+      display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+      gap:16px;
+    }
+    .brand{font-weight:700;letter-spacing:.2px;color:#7bdff2;font-size:1.02rem;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+    .brand::before{
+      content:"";width:10px;height:10px;border-radius:999px;
+      background:radial-gradient(circle,#f2a3d0 0%,#7bdff2 70%);
+      box-shadow:0 0 12px rgba(242,163,208,.7),0 0 24px rgba(123,223,242,.5);
+      flex:none;
+    }
+    nav ul{display:flex;gap:16px;list-style:none;font-weight:600;color:var(--muted);align-items:center;}
+    nav li{display:flex;}
+    nav a{
+      position:relative;
+      padding:10px 16px 10px 28px;
+      border-radius:999px;
+      transition:all .25s ease;
+      color:var(--muted);
+      border:1px solid transparent;
+      overflow:hidden;
+    }
+    nav a::before{
+      content:"";
+      position:absolute;
+      width:8px;height:8px;border-radius:999px;
+      left:12px;top:50%;transform:translateY(-50%);
+      background:radial-gradient(circle,#ff9bd4 0%,#f2a3d0 60%,rgba(242,163,208,0) 80%);
+      box-shadow:0 0 10px rgba(242,163,208,.7);
+      opacity:0.9;
+    }
+    nav a span{position:relative;z-index:1;}
+    nav a::after{
+      content:"";
+      position:absolute;inset:-50%;
+      background:radial-gradient(circle,rgba(255,255,255,.35) 0%,transparent 55%);
+      opacity:0;transition:opacity .3s ease;
+      animation:spin 10s linear infinite;
+    }
+    nav a:hover{
+      color:#0b1526;
+      border-color:rgba(255,255,255,0.25);
+      box-shadow:0 10px 30px rgba(123,223,242,.35);
+    }
+    nav a:hover::after{opacity:.35;}
+    nav a.active{
+      color:#0b1526;
+      border-color:rgba(255,255,255,0.25);
+      box-shadow:0 14px 38px rgba(123,223,242,.45);
+      background:var(--grad-1);
+    }
+    nav a.active::after{opacity:.35;}
+
+    #accueil{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(var(--header-h)+36px) 0 64px;position:relative;overflow:hidden;}
+    #accueil::before{
+      content:"";position:absolute;inset:-20%;background:
+        radial-gradient(40% 40% at 20% 20%, rgba(79,209,197,0.16), transparent),
+        radial-gradient(32% 32% at 80% 20%, rgba(138,160,255,0.2), transparent),
+        radial-gradient(30% 30% at 60% 80%, rgba(255,160,122,0.12), transparent);
+      filter:blur(40px);z-index:0;
+    }
+
+    .floating-blob{
+      position:absolute;
+      width:340px;height:340px;
+      background:radial-gradient(circle at 30% 30%, rgba(123,223,242,0.35), transparent 60%),
+                 radial-gradient(circle at 70% 60%, rgba(242,163,208,0.28), transparent 60%),
+                 rgba(255,255,255,0.02);
+      border-radius:40% 60% 55% 45%;
+      filter:blur(18px);
+      opacity:0.75;
+      z-index:0;
+      top:18%; left:60%;
+      pointer-events:none;
+      animation:blobMove 16s ease-in-out infinite alternate;
+    }
+    .floating-blob::after{
+      content:"";
+      position:absolute;inset:18%;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,0.35),transparent 60%);
+      opacity:0.4;
+      filter:blur(12px);
+      animation:blobGlow 12s ease-in-out infinite alternate;
+    }
+    @keyframes blobMove{
+      0%{transform:translate(-30px, -10px) scale(1);}
+      50%{transform:translate(40px, 10px) scale(1.08);}
+      100%{transform:translate(-10px, 22px) scale(1.04);}
+    }
+    @keyframes blobGlow{
+      0%{opacity:0.35;}
+      50%{opacity:0.7;}
+      100%{opacity:0.4;}
+    }
+
+    /* HERO unifié dans un même cadre */
+    .hero{
+      position:relative;z-index:1;max-width:1200px;margin:0 auto;
+      padding:0 20px;
+    }
+    .hero-card{
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      gap:28px;
+      align-items:center;
+      background:rgba(14,26,43,0.7);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:26px;
+      box-shadow:0 25px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.02);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;inset:-30%;background:
+        radial-gradient(circle at 20% 30%, rgba(123,223,242,0.12), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(242,163,208,0.12), transparent 40%);
+      filter:blur(30px);
+      opacity:0.8;
+      z-index:0;
+    }
+    .hero-card::after{
+      content:"";
+      position:absolute;inset:1px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow:0 0 35px rgba(123,223,242,0.18);
+      z-index:0;
+    }
+    .hero-card > *{position:relative;z-index:1;}
+
+    h1{
+      font-family:"Space Grotesk",sans-serif;
+      font-size:clamp(2.3rem, 4vw, 2.9rem);
+      line-height:1.05;color:#fff;margin-bottom:10px
+    }
+    h3{font-size:1.05rem;color:var(--accent);margin-bottom:14px;font-weight:600;letter-spacing:.05px}
+    .lead{color:var(--muted);font-size:1.02rem;line-height:1.55;max-width:720px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+
+    .btn{
+      position:relative;
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 20px;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      color:#0b1526;
+      background:var(--grad-2);
+      border:1px solid rgba(255,255,255,0.18);
+      box-shadow:0 10px 28px rgba(123,223,242,.35);
+      overflow:hidden;
+      transition:all .25s ease;
+    }
+    .btn::before{
+      content:"";
+      position:absolute;inset:-60%;
+      background:radial-gradient(circle,rgba(255,255,255,.5) 0%,transparent 60%);
+      opacity:.35;
+      animation:spin 9s linear infinite;
+    }
+    .btn::after{
+      content:"";
+      position:absolute;inset:2px;
+      border-radius:999px;
+      background:rgba(11,21,38,.1);
+      z-index:0;
+    }
+    .btn span{position:relative;z-index:1;}
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 40px rgba(123,223,242,.45);
+    }
+    .btn.pulse{
+      animation:glow 3.4s ease-in-out infinite;
+    }
+    @keyframes glow{
+      0%{box-shadow:0 10px 28px rgba(123,223,242,.35);}
+      50%{box-shadow:0 16px 48px rgba(242,163,208,.45);}
+      100%{box-shadow:0 10px 28px rgba(123,223,242,.35);}
+    }
+
+    /* Photo dans le cadre commun, centrée */
+    .hero-photo{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:10px;
+    }
+    .photo-frame{
+      position:absolute;
+      width:340px;height:340px;
+      border-radius:50%;
+      background:conic-gradient(from 120deg, rgba(123,223,242,.25), rgba(242,163,208,.25), rgba(139,168,255,.25), rgba(123,223,242,.25));
+      filter:blur(20px);
+      z-index:0;
+      animation:frameSpin 14s linear infinite;
+      opacity:.75;
+    }
+    .photo-wrap{
+      position:relative;
+      width:300px;height:300px;
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:#0d1726;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.45),
+        0 0 0 10px rgba(255,255,255,0.03),
+        0 0 0 16px rgba(12,20,36,0.65);
+      overflow:hidden;
+    }
+    .photo-orbit{
+      position:absolute;
+      inset:-8px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow:0 0 30px rgba(123,223,242,0.25), 0 0 50px rgba(242,163,208,0.2);
+      animation:orbit 10s linear infinite;
+      pointer-events:none;
+    }
+    .photo{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      position:relative;
+      z-index:1;
+    }
+    @keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes frameSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 20px 72px;}
+    .section-title{font-size:2rem;font-family:"Space Grotesk";color:#fff;margin:60px 0 22px;position:relative;}
+    .section-title::after{content:"";position:absolute;left:0;bottom:-8px;width:56px;height:4px;border-radius:4px;background:linear-gradient(120deg,var(--accent),var(--accent-2));}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      padding:18px 18px 16px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{color:#fff;font-size:1.05rem;margin-bottom:10px;font-weight:700;}
+    .muted{color:var(--muted);}
+    .timeline{border-left:2px solid var(--stroke);padding-left:18px;display:flex;flex-direction:column;gap:18px;}
+    .timeline-item{position:relative;padding-left:8px;}
+    .timeline-item::before{
+      content:"";position:absolute;left:-26px;top:8px;width:14px;height:14px;
+      border-radius:50%;background:linear-gradient(120deg,var(--accent),var(--accent-2));
+      box-shadow:0 0 0 6px rgba(255,255,255,0.05);
+    }
+    .timeline-role{font-weight:700;color:#fff;}
+    .timeline-org{color:var(--muted);font-size:.95rem;margin-top:2px;}
+    .timeline-time{color:var(--accent);font-size:.88rem;margin:4px 0 6px;}
+    .timeline-desc{color:var(--muted);line-height:1.55;}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .chip{
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid var(--stroke);
+      color:#e6edff;font-weight:600;font-size:.92rem;
+      box-shadow:0 6px 20px rgba(0,0,0,0.18);
+      backdrop-filter:blur(6px);
+    }
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+    .project-card{display:flex;flex-direction:column;gap:10px;}
+    .project-img{
+      width:100%;height:180px;border-radius:14px;object-fit:cover;
+      background:#0f1e33;border:1px solid var(--stroke);box-shadow:var(--shadow);
+    }
+    .project-card ul{margin-left:18px;color:var(--muted);line-height:1.45;}
+    .tags{font-size:.88rem;color:#9ec7ff;margin-top:4px;}
+    .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+    footer{padding:18px 20px;background:rgba(5,10,20,0.9);border-top:1px solid var(--stroke);color:var(--muted);}
+
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:12px;
+    }
+    .contact-form label{font-weight:600;color:#e6edff;font-size:.95rem;}
+    .contact-form input,.contact-form textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,0.05);
+      color:#e6edff;
+      font-size:.95rem;
+      resize:vertical;
+      min-height:44px;
+      outline:none;
+    }
+    .contact-form textarea{min-height:120px;}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px;}
+
+    @media(max-width:1100px){
+      .hero-card{grid-template-columns:1fr;justify-items:center;text-align:center;}
+      .hero-actions{justify-content:center;}
+      .photo-frame{width:320px;height:320px;}
+      .photo-wrap{width:280px;height:280px;}
+    }
+    @media(max-width:640px){
+      nav ul{display:none;}
+      .grid-2,.two-cols{grid-template-columns:1fr;}
+      .projects{grid-template-columns:1fr;}
+      h1{font-size:2.2rem;}
+    }
+
+    /* =========================
+   PROJETS — base (clean)
+   ========================= */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+}
+
+.project-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.project-img{
+  width:100%;
+  height:200px;              /* taille standard projets */
+  border-radius:14px;
+  object-fit:cover;
+  object-position:center;
+  background:#0f1e33;
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow);
+}
+
+.project-card ul{
+  margin-left:18px;
+  margin-bottom:8px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+.project-card ul li{ margin-bottom:6px; }
+
+.project-card a{
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
+
+/* =========================
+   MOMENTS FORTS — grille 2×2
+   ========================= */
+.projects.moments-grid{
+  grid-template-columns:repeat(2,minmax(280px,1fr));
+}
+
+.projects.moments-grid .project-img{
+  height:320px;              /* plus grand visuel */
+}
+
+/* Photo VIP verticale : on descend le cadrage */
+.projects.moments-grid .project-img.vip{
+  object-position:center 75%;
+}
+
+/* Photo avion : cadrage léger */
+.projects.moments-grid .project-img.avion{
+  object-position:center 55%;
+}
+
+/* =========================
+   3 NOUVEAUX PROJETS — 3 colonnes fixes
+   ========================= */
+.projects.projects-3{
+  grid-template-columns:repeat(3,minmax(280px,1fr));
+}
+
+/* =========================
+   Responsive mobile
+   ========================= */
+@media(max-width:640px){
+  .projects{ grid-template-columns:1fr; }
+  .project-img{ height:180px; }
+
+  .projects.moments-grid{ grid-template-columns:1fr; }
+  .projects.moments-grid .project-img{ height:260px; }
+
+  .projects.projects-3{ grid-template-columns:1fr; }
+}
+
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <div class="brand">Espace professionnel — Siham Ait Driouch</div>
+    <nav aria-label="Navigation principale">
+      <ul id="mainNav">
+        <li><a class="active" data-target="accueil" href="#accueil"><span>Accueil</span></a></li>
+        <li><a data-target="competences" href="#competences"><span>Compétences</span></a></li>
+        <li><a data-target="projets" href="#projets"><span>Projets</span></a></li>
+        <li><a data-target="experience" href="#experience"><span>Expérience</span></a></li>
+        <li><a data-target="certs" href="#certs"><span>Certificats</span></a></li>
+        <li><a data-target="perso" href="#perso"><span>Perso</span></a></li>
+        <li><a data-target="cv" href="#cv"><span>CV & Contact</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="accueil">
+  <div class="floating-blob" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="hero-card">
+      <div>
+        <h1>Siham Ait Driouch</h1>
+        <h3>Génie Électrique & Informatique Industrielle — Électronique & Systèmes embarqués</h3>
+        <p class="lead">
+          Étudiante en Génie Électrique et Informatique Industrielle, je suis actuellement en troisième année BUT en alternance au sein du Groupe ADP.
+          Major de promotion, mon parcours reflète une forte implication académique et une volonté constante de progression dans le milieu industriel.
+        </p>
+        <div class="hero-actions"><a class="btn pulse" href="#cv" data-target="cv"><span>Me contacter</span></a>
+<a class="btn" target="_blank" rel="noopener"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=siham.aitdriouch@gmail.com&su=Contact%20depuis%20le%20portfolio">
+  <span>Ouvrir Gmail</span>
+</a>
+
+          <a class="btn pulse" href="https://www.linkedin.com/in/siham-ait-driouch-445897315" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a class="btn pulse" data-target="projets" href="#projets"><span>Voir mes projets</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame" aria-hidden="true"></div>
+        <div class="photo-wrap">
+          <div class="photo-orbit" aria-hidden="true"></div>
+          <img class="photo" src="siham-photo.jpg" alt="Photo de Siham Ait Driouch">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container" aria-live="polite">
+<h2 class="section-title" id="competences">Compétences</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>Techniques</h3>
+    <p class="muted">
+      Thèmes principaux : automatisme & contrôle-commande, systèmes embarqués, supervision,
+      électronique et réseaux/protocoles industriels.
+    </p>
+    <div class="chips">
+      <span class="chip">Java · C · C++ · MATLAB</span>
+      <span class="chip">Bash (Linux) · HTML</span>
+      <span class="chip">Arduino · Raspberry Pi</span>
+      <span class="chip">Supervision : Node-RED</span>
+      <span class="chip">Web & BDD : PostgreSQL</span>
+      <span class="chip">Automates Schneider & Siemens</span>
+      <span class="chip">LADDER · ST · Grafcet</span>
+      <span class="chip">Unity Pro XL · TIA Portal</span>
+      <span class="chip">Électronique : Proteus ISIS/ARES</span>
+      <span class="chip">Pic-C Compiler · Quartus · TinkerCad</span>
+      <span class="chip">Schémas : Schemaplic</span>
+      <span class="chip">Câblage armoire électrique</span>
+      <span class="chip">I2C · TCP/IP · Modbus RTU</span>
+      <span class="chip">MS Office</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Soft skills</h3>
+    <p class="muted">
+      Un profil motivé et rigoureux, avec un bon esprit d’équipe et un sens des responsabilités
+      adapté au milieu industriel.
+    </p>
+    <div class="chips">
+      <span class="chip">Motivée</span>
+      <span class="chip">Rigoureuse</span>
+      <span class="chip">Travail en équipe</span>
+      <span class="chip">Sens des responsabilités</span>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title" id="projets">Projets</h2>
+  <div class="projects">
+    <div class="card project-card">
+      <img class="project-img" src="images/station-meteo.jpg" alt="Station météo connectée">
+      <h3>Station météo connectée</h3>
+      <ul>
+        <li>Acquisition pression / température / vitesse et Direction de vent via I2C.</li>
+        <li>Affichage LCD + boutons de navigation.</li>
+        <li>Protocole I2C, lecture et écriture de trames.</li>
+      </ul>
+      <div class="tags">I2C · LCD · Capteurs · Station de météo marine</div>
+    </div>
+    <div class="card project-card">
+      <img class="project-img" src="images/robot-moway.jpg" alt="Robot Moway suiveur de ligne">
+      <h3>Robot Moway – Suiveur de ligne</h3>
+      <ul>
+        <li>Programmation en C, suivi de ligne et franchissement d’obstacles.</li>
+        <li>Détection/évitage + signaux sonores départ/arrivée.</li>
+        <li>Réalisation du parcours final qui est représenté sur l'image.</li>
+      </ul>
+      <div class="tags">C embarqué · Robotique · Capteurs · Temps réel</div>
+    </div>
+    <div class="card project-card">
+  <img class="project-img" src="images/site-educatif.jpg" alt="Plateforme web éducative">
+  <h3>Plateforme web éducative</h3>
+  <ul>
+    <li>Modules interactifs (lettres, chiffres, couleurs,légumes,fruits) + outil de dessin.</li>
+    <li>Ajout d'enfants par les parents et activation de progrès de chaque enfant.</li>
+    <li>Auth parent / enfant et gestion Supabase.</li>
+  </ul>
+  <div class="tags">HTML · JS · Supabase · UX/UI</div>
+
+<p class="muted" style="margin-top:10px;">
+  👉 <a href="https://susuaitdriouch-star.github.io/Sihammm_education/" target="_blank" rel="noopener">
+    Appuyez ici pour voir le site en ligne
+  </a>
+</p>
+   </div>
+
+
+<div class="card project-card">
+  <img class="project-img" src="images/Relais_P14D.jpg" alt="Relais de protection P14D">
+  <h3>Maintenance industrielle — Relais de protection P14D</h3>
+  <ul>
+    <li>Remplacement d’un ancien relais de protection F650 par un relais P14D.</li>
+    <li>Migration de communication Modbus RTU (RS485) vers TCP/IP et vice versa via une passerelle.</li>
+    <li>Intégration au réseau industriel et communication avec les automates.</li>
+  </ul>
+  <div class="tags">Protection HT · Modbus RTU · RS485 · TCP/IP · Automates · F650 · P14D</div>
+</div>
+
+ <div class="card project-card">
+  <img class="project-img" src="images/Station_FM.jpg" alt="Station FM">
+  <h3>Station FM — Électronique analogique</h3>
+  <ul>
+    <li>Réalisation d’un émetteur FM et écoute de stations radio (J'ai écouté Adele par validation du professeur).</li>
+    <li>Choix de longeur de l’antenne, des transistors, résistances et condensateurs...</li>
+    <li>Dimensionnement de la bobine (nombre de spires) pour l’accord.</li>
+  </ul>
+  <div class="tags">Radio FM · Électronique analogique · Antennes · Modulation</div>
+</div>
+
+<div class="card project-card">
+  <img class="project-img" src="images/BMP280.jpg" alt="Capteur de pression BMP280">
+  <h3>Capteur de pression BMP280 — Affichage et jauge</h3>
+  <ul>
+    <li>Récupération des données de pression via capteur BMP280.</li>
+    <li>Communication I2C avec le microcontrôleur.</li>
+    <li>Développement d’une interface avec jauge de pression (zone normale / anormale).</li>
+  </ul>
+  <div class="tags">Capteurs · BMP280 · I2C · Affichage · Embarqué</div>
+</div>
+
+
+  </div>
+
+  <h2 class="section-title" id="experience">Expérience</h2>
+  <div class="card">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-role">Maintenance en informatique industrielle (Alternance)</div>
+        <div class="timeline-org">Groupe ADP — Plateforme CDG</div>
+        <div class="timeline-time">sept. 2025 – aujourd’hui</div>
+        <div class="timeline-desc">
+          Aménagement et intégration d’une trentaine d’automates Schneider; gestion de l’alimentation électrique des terminaux et raccordement au réseau industriel.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Stage — Programmation & mise en service automates</div>
+        <div class="timeline-org">Groupe ADP — CDG</div>
+        <div class="timeline-time">avr. 2025 – juin 2025</div>
+        <div class="timeline-desc">
+          Modernisation d’un automate Premium vers M580 pour les terminaux 2C–2D : création d’un modèle généralisable gérant 30 postes électriques au lieu de 15.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Promotion de l’offre de formation</div>
+        <div class="timeline-org">IUT de l'Aisne_UPJV    — Reims-Compiègne-Laon...</div>
+        <div class="timeline-time">oct. 2023 – aujourd’hui</div>
+        <div class="timeline-desc">Forums & présentation du BUT GEII.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Tutrice (Maths / Anglais / Français / Physique / SVT)</div>
+        <div class="timeline-org">Altair   — Soissons</div>
+        <div class="timeline-time">mars 2023 – aujourd’hui</div>
+        <div class="timeline-desc">Soutien scolaire primaire/collège/lycée (méthodes, exercices, préparation aux contrôles).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Animatrice & vendeuse</div>
+        <div class="timeline-org">Leclerc Foods   — Villers-Cotterêts</div>
+        <div class="timeline-time">jan. 2024 – mars 2024</div>
+        <div class="timeline-desc">Animation de rayon Du Monde en mode asiatique, et implémentation de la marchandise de TT Food dans ce rayon.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Traductrice / Médiatrice</div>
+        <div class="timeline-org">Bénévole   — Casablanca</div>
+        <div class="timeline-time">juin 2021 – sept. 2023</div>
+        <div class="timeline-desc">Interprétariat anglais / français / arabe.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="certs">Certificats & Langues</h2>
+<div class="two-cols">
+  <div class="card">
+    <h3>Certificats</h3>
+    <ul class="muted" style="line-height:1.55;margin-top:6px;">
+      <li>Diplôme Universitaire de Technologie (DUT) — GEII — Mention Très Bien (IUT de l’Aisne, 2024)</li>
+      <li>Membre du Conseil d’Administration — IUT de l’Aisne (depuis 12/12/2023)</li>
+      <li>Habilitation électrique — B1V (12/05/2024)</li>
+      <li>PSC1 — Prévention et Secours Civiques niveau 1 (09/12/2023)</li>
+      <li>Challenge Cup — Culture générale (18/11/2023)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Langues</h3>
+    <ul class="muted" style="line-height:1.55;margin-top:6px;">
+      <li><strong>Anglais</strong> — Avancée (TOEIC B2)</li>
+      <li><strong>Français</strong> — Avancée (TCF C1)</li>
+      <li><strong>Mandarin</strong> — Débutante</li>
+      <li><strong>Berbère</strong> — Langue maternelle</li>
+      <li><strong>Arabe</strong> — Courant</li>
+    </ul>
+  </div>
+</div>
+
+
+  <h2 class="section-title" id="perso">Perso</h2>
+
+<!-- Ligne 1 : Qui je suis (gauche) / Centres d’intérêt (droite) -->
+<div class="grid-2">
+  <div class="card">
+    <h3>Qui je suis</h3>
+    <p class="muted">
+      Curieuse, ambitieuse et ouverte sur le monde, j’aime voyager, découvrir de nouvelles cultures
+      et apprendre des langues. Je n’aime pas me sentir limitée : j’aime évoluer, explorer et aller plus loin.
+      Passionnée par l’aéronautique, je suis fascinée par l’univers des avions et des aéroports.
+      Sociable et à l’aise à l’oral, j’aime échanger et représenter mon domaine lors d’événements.
+    </p>
+    <div class="chips">
+      <span class="chip">🌍 Ouverture culturelle</span>
+      <span class="chip">🈶 Langues</span>
+      <span class="chip">🎤 À l’aise à l’oral</span>
+      <span class="chip">🔥 Ambitieuse</span>
+      <span class="chip">✈️ Passion aéronautique</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Centres d’intérêt</h3>
+    <div class="chips">
+      <span class="chip">🌿 Nature</span>
+      <span class="chip">🧭 Voyager & découvrir</span>
+      <span class="chip">🗣️ Cultures & échanges</span>
+      <span class="chip">✍️ Journaling</span>
+      <span class="chip">🏋️ Fitness</span>
+      <span class="chip">🥊 Boxe</span>
+      <span class="chip">🥋 Muay Thaï</span>
+      <span class="chip">📚 Développement personnel</span>
+    </div>
+  </div>
+</div>
+
+<!-- Ligne 2 : titre + 4 photos (2x2) -->
+<h2 class="section-title">Voici ce qui le montre</h2>
+
+<div class="projects moments-grid">
+  <div class="card project-card">
+    <img class="project-img vip" src="images/visite-pistes.jpg" alt="Visite VIP sur les pistes">
+    <h3>Visite VIP des pistes – Groupe ADP</h3>
+    <p class="muted">
+      Première place lors de la journée d’intégration des alternants : victoire à un challenge d’équipe
+      et accès à une visite VIP des pistes.
+    </p>
+  </div>
+
+  <div class="card project-card">
+    <img class="project-img" src="images/forum-iut.jpg" alt="Forum IUT de l'Aisne">
+    <h3>Forums & journées portes ouvertes</h3>
+    <p class="muted">
+      Présentation du BUT GEII, échanges avec les visiteurs et représentation de l’IUT de l’Aisne.
+    </p>
+  </div>
+
+  <div class="card project-card">
+    <img class="project-img" src="images/evenement-etudiant.jpg" alt="Événement étudiant">
+    <h3>Événements & échanges</h3>
+    <p class="muted">
+      Participation à des événements, prise de parole et contact avec différents publics.
+    </p>
+  </div>
+
+  <div class="card project-card">
+    <img class="project-img avion" src="images/avion.jpg" alt="Passion pour l’aéronautique">
+    <h3>Passion aéronautique</h3>
+    <p class="muted">
+      Le monde des avions me motive au quotidien : observation, curiosité et envie d’apprendre.
+    </p>
+  </div>
+</div>
+
+
+
+  <h2 class="section-title" id="cv">CV & Contact</h2>
+  <div class="two-cols">
+    <div class="card">
+      <h3>CV</h3>
+      <p class="muted" style="margin-top:6px">Téléchargez la version PDF pour le détail complet.</p>
+      <a class="btn pulse" href="AIT DRIOUCH Siham-2026.pdf" download style="margin-top:12px;"><span>Télécharger le CV (PDF)</span></a>
+    </div>
+    <div class="card">
+      <h3>Contact</h3>
+      <p class="muted" style="margin-top:6px">
+        Email : <a href="mailto:siham.aitdriouch@gmail.com">siham.aitdriouch@gmail.com</a><br>
+        Téléphone : +33 7 66 78 58 40<br>
+        Localisation : Soissons (alternance : Roissy CDG)<br>
+        LinkedIn : <a href="https://www.linkedin.com/in/siham-ait-driouch-445897315" target="_blank" rel="noopener">siham-ait-driouch-445897315</a>
+      </p>
+      <div class="contact-form" aria-label="Formulaire de contact rapide">
+        <label for="mailSubject">Titre</label>
+        <input id="mailSubject" name="subject" type="text" placeholder="Objet de votre message">
+        <label for="mailBody">Message</label>
+        <textarea id="mailBody" name="message" placeholder="Votre message..."></textarea>
+        <div class="contact-actions">
+          <a class="btn pulse" id="sendMailto" href="mailto:siham.aitdriouch@gmail.com">
+  <span>Envoyer (client mail)</span>
+</a>
+
+<a class="btn" id="sendGmail" target="_blank" rel="noopener"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=siham.aitdriouch@gmail.com">
+  <span>Envoyer (Gmail)</span>
+</a>
+
+<button class="btn" type="button" id="copyEmail" style="margin-top:10px;">
+  <span>Copier l’email</span>
+</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div>© <span id="year"></span> Siham Ait Driouch</div>
+    <a href="#accueil" data-target="accueil" style="color:#dbe4ff">Haut de page</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const copyBtn = document.getElementById("copyEmail");
+if(copyBtn){
+  copyBtn.addEventListener("click", async () => {
+    await navigator.clipboard.writeText("siham.aitdriouch@gmail.com");
+    alert("Email copié !");
+  });
+}
+
+
+  const links = document.querySelectorAll('a[data-target]');
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||78) + 4;
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+  links.forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t = a.getAttribute('data-target');
+      if(t){e.preventDefault();scrollToId(t);}
+    });
+  });
+
+  const sections = ['accueil','competences','projets','experience','certs','perso','cv'];
+  const navMap = {};
+  sections.forEach(id=>{
+    const a=document.querySelector('a[data-target="'+id+'"]');
+    if(a) navMap[id]=a;
+  });
+  function onScroll(){
+    const offset=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||78)+40;
+    let current='accueil';
+    sections.forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el)return;
+      const top=el.getBoundingClientRect().top;
+      if(top-offset<=0) current=id;
+    });
+    Object.entries(navMap).forEach(([id,a])=>{
+      a.classList.toggle('active',id===current);
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+function updateEmailLinks(){
+  const subject = encodeURIComponent(document.getElementById('mailSubject').value || 'Contact – Portfolio');
+  const body = encodeURIComponent(document.getElementById('mailBody').value || '');
+
+  const mailto = `mailto:siham.aitdriouch@gmail.com?subject=${subject}&body=${body}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=siham.aitdriouch@gmail.com&su=${subject}&body=${body}`;
+
+  const aMailto = document.getElementById("sendMailto");
+  const aGmail = document.getElementById("sendGmail");
+
+  if(aMailto) aMailto.href = mailto;
+  if(aGmail) aGmail.href = gmail;
+}
+
+// met à jour quand l’utilisateur tape
+["mailSubject","mailBody"].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener("input", updateEmailLinks);
+});
+
+// initialisation au chargement
+updateEmailLinks();
+
+</script>
+</body>
+</html>
